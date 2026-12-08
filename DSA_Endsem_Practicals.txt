@@ -1,0 +1,1135 @@
+PREFIX SUM : is used to calculate range sum quickly 
+
+import java.util.*;
+class Main{
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+         int n=sc.nextInt();
+         int a[]=new int[n];
+         int p[]=new int[n];
+         
+         for(int i=0; i<n; i++){
+             a[i]=sc.nextInt();
+             
+             p[i]=a[i];
+             
+             if(i>0)
+             p[i]=p[i]+p[i-1];
+         }
+         for(int i=0; i<n; i++)
+         System.out.print(p[i] + " ");
+    }
+}
+
+INPUT : 5
+        1 2 3 4 5
+
+OUTPUT : 1 3 6 10 15
+
+
+
+2D ARRAY : stores data in rows and columns 
+
+import java.util.*;
+class Main{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        
+        int r=sc.nextInt();
+        int c=sc.nextInt();
+        
+        int a[][]=new int[r][c];
+        int sum=0;
+        
+        for(int i=0; i<r; i++){
+            for(int j=0; j<c; j++){
+                a[i][j]=sc.nextInt();
+                sum=sum+a[i][j];
+            }
+        }
+        System.out.println(sum);
+    }
+}
+
+INPUT : 2 3
+        1 2 3
+        4 5 6
+
+OUTPUT : 21
+
+
+
+TWO POINTERS : technique uses two indexs to solve array problem efficiently
+Array have to be sorted
+
+Two Pointers l=left and r=rigth
+
+import java.util.*;
+class Main{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        
+        int n=sc.nextInt();
+        int a[]=new int[n];
+        
+        for(int i=0; i<n; i++)
+        a[i]=sc.nextInt();
+        
+        int target=sc.nextInt();
+        
+        int l=0,r=n-1;
+        
+        while(l<r){
+            int sum=a[l]+a[r];
+            
+            if(sum==target){
+                System.out.println(a[l]+" "+a[r]);
+                return;
+            }
+            else if(sum<target)
+            l++;
+            else
+            r--;
+        }
+        System.out.println("Not Found");
+    }
+}
+
+INPUT : 5
+        1 2 3 4 5
+        7
+OUTPUT : 2 5
+
+
+PALINDROME : word that reads the same from forward and backward.
+Is the string that remains the same when reversed
+
+import java.util.*;
+class Main{
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        
+        String s=sc.next();
+        String rev="";
+        
+        for(int i=s.length()-1; i>=0; i--){
+            rev=rev+s.charAt(i);
+        }
+        if(s.equals(rev))
+        System.out.println("Palindrome");
+        else
+        System.out.println("Not Palindrome");
+    }
+}
+
+OUTPUT : MADAM
+         MADAM
+
+
+PALINDROME NUMBER :
+
+import java.util.*;
+class Main{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        
+        int n=sc.nextInt();
+        int original=n;
+        int rev=0;
+        
+        while(n!=0){
+            int digit=n%10;
+            rev=rev*10+digit;
+            n=n/10;
+            
+        }
+        if(original==rev){
+            System.out.println("Palindrome");
+        }
+        else{
+            System.out.println("not");
+        }
+    }
+}
+
+
+ANAGRAM : means two strings containing the same characters with the same frequency but different order
+
+import java.util.*;
+class Main{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        
+        String a=sc.next();
+        String b=sc.next();
+        
+        char x[]=a.toCharArray();
+        char y[]=b.toCharArray();
+        
+        Arrays.sort(x);
+        Arrays.sort(y);
+        
+        if(Arrays.equals(x,y))
+        System.out.println("Anagram");
+        else
+        System.out.println("Not Anagram");
+    }
+}
+
+OUTPUT : listen
+         silent
+
+
+
+STRING CHARACTER FREQUANCY
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String s = sc.next();
+
+        for (int i = 0; i < s.length(); i++) {
+            int count = 0;
+            boolean found = false;
+
+            for (int j = 0; j < i; j++) {
+                if (s.charAt(i) == s.charAt(j))
+                    found = true;
+            }
+
+            if (!found) {
+                for (int j = 0; j < s.length(); j++) {
+                    if (s.charAt(i) == s.charAt(j))
+                        count++;
+                }
+
+                System.out.println(s.charAt(i) + " = " + count);
+            }
+        }
+    }
+}
+
+INPUT : BANNANA
+OUTPUT : B-1 N-3 A-3
+
+
+
+FACTORIAL RECURSION : Recursion is a process in which a method calls itself until a base condition is reached.
+
+import java.util.*;
+class Main{
+    static int fact(int n){
+        if(n==0)
+        return 1;
+        return n*fact(n-1);
+    }
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        
+        int n=sc.nextInt();
+        System.out.println(fact(n));
+    }
+}
+
+INPUT : 5
+OUTPUT : 125  5*4*3*2*1
+
+
+
+SUM OF N NUMBER
+
+import java.util.*;
+class Main{
+    static int sum(int n){
+        if(n==0)
+        return 0;
+        return n + sum(n-1);
+    }
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        
+        int n=sc.nextInt();
+        
+        System.out.println(sum(n));
+    }
+}
+
+INPUT : 5
+OUTPUT : 15     5+4+3+2+1
+
+
+
+FIBONACCI : Fibonacci is a sequence where each number is the sum of the previous two numbers.
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int dp[] = new int[n+1];
+
+        dp[0] = 0;
+
+        if (n >= 1)
+            dp[1] = 1;
+
+        for (int i = 2; i <= n; i++) {
+            dp[i] = dp[i-1] + dp[i-2];
+        }
+
+        System.out.println(dp[n]);
+    }
+}
+
+
+
+
+String Pattern Matching :
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        String s = sc.next();
+        String p = sc.next();
+
+        boolean found = false;
+
+        for (int i = 0; i <= s.length()-p.length(); i++) {
+            int j;
+
+            for (j = 0; j < p.length(); j++) {
+                if (s.charAt(i+j) != p.charAt(j))
+                    break;
+            }
+
+            if (j == p.length()) {
+                System.out.println("Pattern found at " + i);
+                found = true;
+            }
+        }
+
+        if (!found)
+            System.out.println("Pattern not found");
+    }
+}
+
+input  : helloworld
+         world
+output : 
+
+
+
+BUBBLESORT : Bubble Sort mein adjacent elements compare hote hain. Agar pehla element bada hai toh dono swap ho jaate hain.
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int a[] = new int[n];
+
+        for (int i = 0; i < n; i++)
+            a[i] = sc.nextInt();
+
+        for (int i = 0; i < n-1; i++) {
+            for (int j = 0; j < n-i-1; j++) {
+
+                if (a[j] > a[j+1]) {
+                    int temp = a[j];
+                    a[j] = a[j+1];
+                    a[j+1] = temp;
+                }
+            }
+        }
+
+        for (int i = 0; i < n; i++)
+            System.out.print(a[i] + " ");
+    }
+}
+
+
+
+
+Selection Sort : Selection Sort mein har round mein smallest element find karke correct position par rakhte hain.
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int a[] = new int[n];
+
+        for (int i = 0; i < n; i++)
+            a[i] = sc.nextInt();
+
+        for (int i = 0; i < n-1; i++) {
+            int min = i;
+
+            for (int j = i+1; j < n; j++) {
+                if (a[j] < a[min])
+                    min = j;
+            }
+
+            int temp = a[i];
+            a[i] = a[min];
+            a[min] = temp;
+        }
+
+        for (int i = 0; i < n; i++)
+            System.out.print(a[i] + " ");
+    }
+}
+
+
+
+Insertion Sort : Insertion Sort mein ek element uthakar uski correct position par insert karte hain
+
+
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int a[] = new int[n];
+
+        for (int i = 0; i < n; i++)
+            a[i] = sc.nextInt();
+
+        for (int i = 1; i < n; i++) {
+            int key = a[i];
+            int j = i-1;
+
+            while (j >= 0 && a[j] > key) {
+                a[j+1] = a[j];
+                j--;
+            }
+
+            a[j+1] = key;
+        }
+
+        for (int i = 0; i < n; i++)
+            System.out.print(a[i] + " ");
+    }
+}
+
+
+Java Priority Queue:Priority Queue mein elements priority ke according bahar aate hain.
+
+Java mein default Priority Queue smallest element ko pehle remove karti hai.
+
+Example:
+
+Input: 40 10 30 20
+
+Output: 10 20 30 40
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+
+        int n = sc.nextInt();
+
+        for (int i = 0; i < n; i++) {
+            pq.add(sc.nextInt());
+        }
+
+        while (!pq.isEmpty()) {
+            System.out.print(pq.poll() + " ");
+        }
+    }
+}
+
+
+
+Graph – Adjacency Matrix
+
+Graph mein vertices (nodes) aur edges (connections) hote hain.
+
+Adjacency Matrix mein graph ko 2D array ke form mein represent karte hain.
+
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int e = sc.nextInt();
+
+        int a[][] = new int[n][n];
+
+        for (int i = 0; i < e; i++) {
+            int u = sc.nextInt();
+            int v = sc.nextInt();
+
+            a[u][v] = 1;
+            a[v][u] = 1;
+        }
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                System.out.print(a[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+}
+
+input:4 3
+      0 1
+      1 2
+      2 3
+
+output : 0 1 0 0
+         1 0 1 0
+         0 1 0 1
+         0 0 1 0
+
+
+Graph – Adjacency List
+
+Har vertex ke connected vertices ki list store karte hain.
+
+
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int e = sc.nextInt();
+
+        ArrayList<Integer>[] g = new ArrayList[n];
+
+        for (int i = 0; i < n; i++)
+            g[i] = new ArrayList<>();
+
+        for (int i = 0; i < e; i++) {
+            int u = sc.nextInt();
+            int v = sc.nextInt();
+
+            g[u].add(v);
+            g[v].add(u);
+        }
+
+        for (int i = 0; i < n; i++) {
+            System.out.println(i + " -> " + g[i]);
+        }
+    }
+}
+
+4 3
+0 1
+1 2
+2 3
+
+
+0 -> [1]
+1 -> [0, 2]
+2 -> [1, 3]
+3 -> [2]
+
+
+
+BFS – Breadth First Search
+
+BFS graph ko level by level visit karta hai.
+
+BFS uses Queue (FIFO).
+
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int e = sc.nextInt();
+
+        ArrayList<Integer>[] g = new ArrayList[n];
+
+        for (int i = 0; i < n; i++)
+            g[i] = new ArrayList<>();
+
+        for (int i = 0; i < e; i++) {
+            int u = sc.nextInt();
+            int v = sc.nextInt();
+
+            g[u].add(v);
+            g[v].add(u);
+        }
+
+        boolean vis[] = new boolean[n];
+        Queue<Integer> q = new LinkedList<>();
+
+        int start = sc.nextInt();
+
+        q.add(start);
+        vis[start] = true;
+
+        while (!q.isEmpty()) {
+            int x = q.poll();
+            System.out.print(x + " ");
+
+            for (int v : g[x]) {
+                if (!vis[v]) {
+                    vis[v] = true;
+                    q.add(v);
+                }
+            }
+        }
+    }
+}
+
+4 3
+0 1
+1 2
+2 3
+0
+
+0 1 2 3
+
+
+
+DFS – Depth First Search
+
+DFS ek path par maximum depth tak jata hai, phir backtrack karta hai.
+
+DFS uses Recursion or Stack.
+
+
+
+import java.util.*;
+
+class Main {
+    static void dfs(int x, ArrayList<Integer>[] g,
+                    boolean vis[]) {
+
+        vis[x] = true;
+        System.out.print(x + " ");
+
+        for (int v : g[x]) {
+            if (!vis[v]) {
+                dfs(v, g, vis);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int e = sc.nextInt();
+
+        ArrayList<Integer>[] g = new ArrayList[n];
+
+        for (int i = 0; i < n; i++)
+            g[i] = new ArrayList<>();
+
+        for (int i = 0; i < e; i++) {
+            int u = sc.nextInt();
+            int v = sc.nextInt();
+
+            g[u].add(v);
+            g[v].add(u);
+        }
+
+        boolean vis[] = new boolean[n];
+
+        int start = sc.nextInt();
+
+        dfs(start, g, vis);
+    }
+}
+
+4 3
+0 1
+1 2
+2 3
+0
+
+0 1 2 3
+
+
+Tree Traversal
+Tree traversal means visiting every node of a tree.
+
+
+import java.util.*;
+
+class Main {
+
+    static class Node {
+        int data;
+        Node left, right;
+
+        Node(int d) {
+            data = d;
+        }
+    }
+
+    static void inorder(Node r) {
+        if (r == null)
+            return;
+
+        inorder(r.left);
+        System.out.print(r.data + " ");
+        inorder(r.right);
+    }
+
+    static void preorder(Node r) {
+        if (r == null)
+            return;
+
+        System.out.print(r.data + " ");
+        preorder(r.left);
+        preorder(r.right);
+    }
+
+    static void postorder(Node r) {
+        if (r == null)
+            return;
+
+        postorder(r.left);
+        postorder(r.right);
+        System.out.print(r.data + " ");
+    }
+
+    public static void main(String[] args) {
+
+        Node root = new Node(1);
+
+        root.left = new Node(2);
+        root.right = new Node(3);
+
+        System.out.print("Inorder: ");
+        inorder(root);
+
+        System.out.println();
+
+        System.out.print("Preorder: ");
+        preorder(root);
+
+        System.out.println();
+
+        System.out.print("Postorder: ");
+        postorder(root);
+    }
+}
+
+
+Inorder: 2 1 3
+Preorder: 1 2 3
+Postorder: 2 3 1
+
+
+
+Recursion – Factorial
+
+Recursion means a function calling itself.
+
+Example:
+
+5! = 5 × 4 × 3 × 2 × 1 = 120
+
+
+
+import java.util.*;
+
+class Main {
+    static int fact(int n) {
+        if (n == 0)
+            return 1;
+
+        return n * fact(n-1);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        System.out.println(fact(n));
+    }
+}
+
+5
+120
+
+
+
+Recursion – Sum of N Numbers
+
+1 se N tak numbers ka sum recursion se find karna.
+
+Example:
+
+1 + 2 + 3 + 4 + 5 = 15
+
+
+
+import java.util.*;
+
+class Main {
+    static int sum(int n) {
+        if (n == 0)
+            return 0;
+
+        return n + sum(n-1);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        System.out.println(sum(n));
+    }
+}
+
+5
+15
+
+
+
+Activity Selection
+
+Humein maximum activities select karni hoti hain jo ek dusre ke time se overlap na karein.
+
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int s[] = new int[n];
+        int f[] = new int[n];
+
+        for (int i = 0; i < n; i++)
+            s[i] = sc.nextInt();
+
+        for (int i = 0; i < n; i++)
+            f[i] = sc.nextInt();
+
+        int count = 1;
+        int last = 0;
+
+        for (int i = 1; i < n; i++) {
+            if (s[i] >= f[last]) {
+                count++;
+                last = i;
+            }
+        }
+
+        System.out.println(count);
+    }
+}
+
+4
+1 3 0 5
+2 4 6 7
+
+3
+
+
+Fractional Knapsack
+
+Knapsack means bag. Humein limited capacity ke bag mein maximum value ka material rakhna hai.
+
+Isme hum item ka fraction bhi le sakte hain.
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int w[] = new int[n];
+        int v[] = new int[n];
+
+        for (int i = 0; i < n; i++)
+            w[i] = sc.nextInt();
+
+        for (int i = 0; i < n; i++)
+            v[i] = sc.nextInt();
+
+        int cap = sc.nextInt();
+        double total = 0;
+
+        for (int i = 0; i < n-1; i++) {
+            for (int j = i+1; j < n; j++) {
+
+                if ((double)v[i]/w[i] < (double)v[j]/w[j]) {
+                    int t = w[i];
+                    w[i] = w[j];
+                    w[j] = t;
+
+                    t = v[i];
+                    v[i] = v[j];
+                    v[j] = t;
+                }
+            }
+        }
+
+        for (int i = 0; i < n; i++) {
+
+            if (cap >= w[i]) {
+                total += v[i];
+                cap -= w[i];
+            }
+            else {
+                total += (double)v[i] * cap / w[i];
+                break;
+            }
+        }
+
+        System.out.println(total);
+    }
+}
+
+3
+10 20 30
+60 100 120
+50
+
+240.0
+
+
+
+
+Dynamic Programming (DP)
+
+Dynamic Programming mein hum previous calculated answers store karte hain, taaki same calculation baar-baar na karni pade.
+
+Example: Fibonacci series.
+
+0 1 1 2 3 5 8 13
+
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int dp[] = new int[n+1];
+
+        dp[0] = 0;
+
+        if (n >= 1)
+            dp[1] = 1;
+
+        for (int i = 2; i <= n; i++) {
+            dp[i] = dp[i-1] + dp[i-2];
+        }
+
+        System.out.println(dp[n]);
+    }
+}
+
+6
+8
+
+
+
+Climbing Stairs
+
+Ek person stairs climb kar raha hai. Woh ek baar mein 1 ya 2 steps climb kar sakta hai.
+
+Question: Total kitne different ways ho sakte hain?
+
+Example:
+
+N = 3
+
+Ways:
+1. 1 + 1 + 1
+2. 1 + 2
+3. 2 + 1
+Answer = 3.
+
+
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int dp[] = new int[n+1];
+
+        dp[0] = 1;
+
+        for (int i = 1; i <= n; i++) {
+
+            dp[i] = dp[i-1];
+
+            if (i >= 2)
+                dp[i] += dp[i-2];
+        }
+
+        System.out.println(dp[n]);
+    }
+}
+
+3
+3
+
+
+Coin Exchange – Minimum Coins
+Kya hota hai?
+
+Humein given coins use karke required amount banana hai with minimum number of coins.
+
+Example:
+
+Coins = [1, 2, 5]
+
+Amount = 11
+
+Answer = 3 coins.
+
+5 + 5 + 1 = 11
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int coin[] = new int[n];
+
+        for (int i = 0; i < n; i++)
+            coin[i] = sc.nextInt();
+
+        int amount = sc.nextInt();
+
+        int dp[] = new int[amount+1];
+
+        Arrays.fill(dp, 9999);
+
+        dp[0] = 0;
+
+        for (int i = 1; i <= amount; i++) {
+
+            for (int j = 0; j < n; j++) {
+
+                if (coin[j] <= i) {
+                    dp[i] = Math.min(dp[i],
+                            dp[i-coin[j]] + 1);
+                }
+            }
+        }
+
+        if (dp[amount] == 9999)
+            System.out.println("-1");
+        else
+            System.out.println(dp[amount]);
+    }
+}
+
+
+3
+1 2 5
+11
+
+3
+
+
+
+Backtracking
+
+Backtracking means:
+1. Choose
+2. Explore
+3. If needed, go back
+4. Try another choice
+Example: Generate all binary strings of length 2.
+
+
+
+import java.util.*;
+
+class Main {
+
+    static void generate(String s, int n) {
+
+        if (s.length() == n) {
+            System.out.println(s);
+            return;
+        }
+
+        generate(s + "0", n);
+
+        generate(s + "1", n);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        generate("", n);
+    }
+}
+
+
+2
+
+00
+01
+10
+11
+
+
+
+
+
+
+
